@@ -1,0 +1,21 @@
+id,studyRequestId,reviewStage,decision,comments,decidedBy,decidedOn
+1,1,Screening,Pass,All required sections are complete.,ivan.intake,2026-10-07 13:00
+2,1,Scientific Review,Recommend,Design is sound and the sample size is reasonable.,sam.reviewer,2026-10-09 16:00
+3,1,Final Approval,Approve,Approved. Annual check-in required.,eva.ethics,2026-10-11 19:00
+4,2,Screening,Pass,All required sections are complete.,ivan.intake,2026-10-11 14:00
+5,2,Scientific Review,Recommend,Design is sound and the sample size is reasonable.,sam.reviewer,2026-10-13 17:00
+6,2,Final Approval,Approve,Approved. Annual check-in required.,eva.ethics,2026-10-15 20:00
+7,3,Screening,Pass,All required sections are complete.,ivan.intake,2026-10-15 15:00
+8,4,Screening,Pass,All required sections are complete.,ivan.intake,2026-10-19 16:00
+9,4,Scientific Review,Recommend,Design is sound and the sample size is reasonable.,sam.reviewer,2026-10-21 19:00
+10,5,Screening,Pass,All required sections are complete.,ivan.intake,2026-10-23 12:00
+11,5,Scientific Review,Recommend,Design is sound and the sample size is reasonable.,sam.reviewer,2026-10-25 15:00
+12,7,Screening,Return for Changes,Please add the parent consent form and a data storage plan.,ivan.intake,2026-10-31 14:00
+13,8,Screening,Pass,All required sections are complete.,ivan.intake,2026-11-04 15:00
+14,8,Scientific Review,Do Not Recommend,No control group; results would be hard to interpret.,sam.reviewer,2026-11-06 18:00
+15,8,Final Approval,Reject,Rejected based on the scientific review. Researcher may resubmit with a revised design.,eva.ethics,2026-11-08 21:00
+16,9,Screening,Pass,All required sections are complete.,ivan.intake,2026-11-08 16:00
+17,11,Screening,Pass,All required sections are complete.,ivan.intake,2026-11-16 13:00
+18,12,Screening,Pass,All required sections are complete.,ivan.intake,2026-11-20 14:00
+19,12,Scientific Review,Recommend,Design is sound and the sample size is reasonable.,sam.reviewer,2026-11-22 17:00
+20,12,Final Approval,Approve,Approved. Annual check-in required.,eva.ethics,2026-11-24 20:00

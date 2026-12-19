@@ -1,0 +1,34 @@
+id,studyRequestId,eventType,oldStatus,newStatus,eventDetails,performedBy,performedOn
+1,1,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-10-05 10:00
+2,1,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-10-07 13:00
+3,1,Decision Recorded,In Scientific Review,Awaiting Final Approval,Scientific Review: Recommend.,sam.reviewer,2026-10-09 16:00
+4,1,Decision Recorded,Awaiting Final Approval,Approved,Final Approval: Approve.,eva.ethics,2026-10-11 19:00
+5,2,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-10-09 11:00
+6,2,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-10-11 14:00
+7,2,Decision Recorded,In Scientific Review,Awaiting Final Approval,Scientific Review: Recommend.,sam.reviewer,2026-10-13 17:00
+8,2,Decision Recorded,Awaiting Final Approval,Approved,Final Approval: Approve.,eva.ethics,2026-10-15 20:00
+9,3,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-10-13 12:00
+10,3,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-10-15 15:00
+11,4,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-10-17 13:00
+12,4,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-10-19 16:00
+13,4,Decision Recorded,In Scientific Review,In Ethics Review,Scientific Review: Recommend.,sam.reviewer,2026-10-21 19:00
+14,5,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-10-21 09:00
+15,5,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-10-23 12:00
+16,5,Decision Recorded,In Scientific Review,Awaiting Final Approval,Scientific Review: Recommend.,sam.reviewer,2026-10-25 15:00
+17,6,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-10-25 10:00
+18,7,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-10-29 11:00
+19,7,Decision Recorded,Submitted,Returned for Changes,Screening: Return for Changes.,ivan.intake,2026-10-31 14:00
+20,8,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-11-02 12:00
+21,8,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-11-04 15:00
+22,8,Decision Recorded,In Scientific Review,Awaiting Final Approval,Scientific Review: Do Not Recommend.,sam.reviewer,2026-11-06 18:00
+23,8,Decision Recorded,Awaiting Final Approval,Rejected,Final Approval: Reject.,eva.ethics,2026-11-08 21:00
+24,9,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-11-06 13:00
+25,9,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-11-08 16:00
+26,10,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-11-10 09:00
+27,11,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-11-14 10:00
+28,11,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-11-16 13:00
+29,11,Withdrawn,In Scientific Review,Withdrawn,Researcher withdrew the request (sponsor changed plans).,ria.researcher,2026-11-18 16:00
+30,12,Submitted,,Submitted,Request submitted by researcher.,ria.researcher,2026-11-18 11:00
+31,12,Decision Recorded,Submitted,In Scientific Review,Screening: Pass.,ivan.intake,2026-11-20 14:00
+32,12,Decision Recorded,In Scientific Review,Awaiting Final Approval,Scientific Review: Recommend.,sam.reviewer,2026-11-22 17:00
+33,12,Decision Recorded,Awaiting Final Approval,Approved,Final Approval: Approve.,eva.ethics,2026-11-24 20:00

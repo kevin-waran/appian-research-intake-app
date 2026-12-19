@@ -1,0 +1,9 @@
+id,statusName,sortOrder,isClosed
+1,Submitted,10,false
+2,Returned for Changes,20,false
+3,In Scientific Review,30,false
+4,In Ethics Review,40,false
+5,Awaiting Final Approval,50,false
+6,Approved,60,true
+7,Rejected,70,true
+8,Withdrawn,80,true
