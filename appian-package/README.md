@@ -1,6 +1,6 @@
 # App package
 
-Put the exported Appian application here (see [Step 9a](../STEP-9-GUIDE.md#9a-export-the-app-your-safe-box)):
+Put the exported Appian application here (see [Packaging and release](../docs/08-packaging-and-release.md#81-export-the-application)):
 
 - `PRL_Study_Intake.zip`: the exported application
 - `database/`: database scripts, if Appian provides them

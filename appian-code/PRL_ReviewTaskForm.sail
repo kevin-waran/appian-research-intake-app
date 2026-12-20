@@ -78,7 +78,7 @@ a!localVariables(
         isCollapsible: true,
         contents: {
           a!gridField(
-            emptyGridMessage: "No reviews yet. You're the first!",
+            emptyGridMessage: "No earlier review decisions.",
             data: a!recordData(
               recordType: recordType!PRL Review Decision,
               filters: a!queryFilter(

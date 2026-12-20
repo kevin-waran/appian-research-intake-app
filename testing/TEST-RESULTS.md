@@ -1,83 +1,100 @@
-# Test results: PRL Study Intake (Appian)
+# Test Results
 
-> Fictional data only. Test plan: [STEP-8-GUIDE.md](../STEP-8-GUIDE.md)
+Test plan: [docs/07-test-plan.md](../docs/07-test-plan.md)
 
-**Summary:** ___ / 45 passed · ___ failed · ___ not run
-**Tested on:** Appian Community Edition, ____ (date)
-**Tested by:** ____
-**Test users available:** Yes / No (if No, explain: e.g. "Community Edition did not allow extra users; S01–S08 not run")
+## Summary
 
-Result key: ✅ Pass · ❌ Fail · ⏭️ Not run (say why)
+| Level | Cases | Passed | Failed | Not run |
+|---|:-:|:-:|:-:|:-:|
+| Unit (UT) | 21 | 0 | 0 | 21 |
+| Data integrity (DI) | 1 | 0 | 0 | 1 |
+| End-to-end (E2E) | 10 | 0 | 0 | 10 |
+| Security (SEC) | 8 | 0 | 0 | 8 |
+| User interface (UI) | 5 | 0 | 0 | 5 |
+| **Total** | **45** | **0** | **0** | **45** |
 
-## Part 1: Automated rule tests
+| | |
+|---|---|
+| Test cycle | 1 |
+| Environment | Appian Community Edition |
+| Execution dates | Pending |
+| Tester | Kevin Waran |
+| Test users available | To be confirmed. If unavailable, SEC-01 – SEC-08 are recorded as *Not run* with the reason. |
 
-| ID | Test | Result | Date | Request # / notes | Evidence |
-|---|---|:-:|---|---|---|
-| T01 | Route: Low risk = 3 stages |  |  |  |  |
-| T02 | Route: High risk includes Ethics Review |  |  |  |  |
-| T03 | Choices: Screening |  |  |  |  |
-| T04 | Choices: Final Approval |  |  |  |  |
-| T05 | Choices: unknown stage = none |  |  |  |  |
-| T06 | Request number format |  |  |  |  |
-| T07 | Submit → Submitted |  |  |  |  |
-| T08 | Screening Pass → In Scientific Review + reviewer saved |  |  |  |  |
-| T09 | Screening Return → Returned |  |  |  |  |
-| T10 | Resubmit → Submitted |  |  |  |  |
-| T11 | Withdraw → Withdrawn + decision date |  |  |  |  |
-| T12 | Low risk Recommend → Awaiting Final Approval |  |  |  |  |
-| T13 | High risk Recommend → In Ethics Review |  |  |  |  |
-| T14 | High risk Do Not Recommend → skips Ethics |  |  |  |  |
-| T15 | Ethics Recommend → Awaiting Final Approval |  |  |  |  |
-| T16 | Approve → Approved + decision date |  |  |  |  |
-| T17 | Reject → Rejected |  |  |  |  |
-| T18 | Nonsense decision → status unchanged |  |  |  |  |
-| T19 | Status name of null = blank |  |  |  |  |
-| T20 | Status name of 6 = Approved |  |  |  |  |
-| T21 | Audit event built correctly |  |  |  |  |
-| T22 | Audit integrity check returns {} |  |  |  |  |
+Status values: **Pass**, **Fail**, **Not run** (with the reason in Notes). Evidence refers to files in `screenshots/` or `testing/evidence/`.
 
-## Part 3: End-to-end scenarios
+## Unit tests
 
-| ID | Test | Result | Date | Request # / notes | Evidence |
-|---|---|:-:|---|---|---|
-| E01 | Easy yes (Low risk approved) |  |  |  |  |
-| E02 | High-risk path with Ethics Review |  |  |  |  |
-| E03 | High risk, scientist says no → Rejected |  |  |  |  |
-| E04 | Returned, fixed, resubmitted → Approved |  |  |  |  |
-| E05 | Returned, then withdrawn |  |  |  |  |
-| E06 | Cancel saves nothing |  |  |  |  |
-| E07 | Form validation rules |  |  |  |  |
-| E08 | Reviewer form rules (reviewer + comment required) |  |  |  |  |
-| E09 | Only the chosen reviewer gets the task |  |  |  |  |
-| E10 | Request numbers unique and formatted |  |  |  |  |
+| ID | Title | Status | Date | Notes / request # | Evidence |
+|---|---|---|---|---|---|
+| UT-01 | Low risk has three stages | Not run |  |  |  |
+| UT-02 | High risk includes Ethics Review | Not run |  |  |  |
+| UT-03 | Screening choices | Not run |  |  |  |
+| UT-04 | Final Approval choices | Not run |  |  |  |
+| UT-05 | Unknown stage returns no choices | Not run |  |  |  |
+| UT-06 | Request number format | Not run |  |  |  |
+| UT-07 | Submission | Not run |  |  |  |
+| UT-08 | Screening pass assigns reviewer | Not run |  |  |  |
+| UT-09 | Screening return | Not run |  |  |  |
+| UT-10 | Resubmission | Not run |  |  |  |
+| UT-11 | Withdrawal closes request | Not run |  |  |  |
+| UT-12 | Low risk recommend skips ethics | Not run |  |  |  |
+| UT-13 | High risk recommend requires ethics | Not run |  |  |  |
+| UT-14 | High risk not recommended skips ethics | Not run |  |  |  |
+| UT-15 | Ethics review completes | Not run |  |  |  |
+| UT-16 | Approval closes request | Not run |  |  |  |
+| UT-17 | Rejection | Not run |  |  |  |
+| UT-18 | Unrecognized decision leaves status unchanged | Not run |  |  |  |
+| UT-19 | Null status returns blank | Not run |  |  |  |
+| UT-20 | Status name lookup | Not run |  |  |  |
+| UT-21 | Audit event content | Not run |  |  |  |
 
-## Part 4: Security
+## Data integrity
 
-| ID | Test | Result | Date | Request # / notes | Evidence |
-|---|---|:-:|---|---|---|
-| S01 | Rob can't see Ria's requests |  |  |  |  |
-| S02 | Ria can't see Rob's request |  |  |  |  |
-| S03 | Reviewer can't see unassigned requests |  |  |  |  |
-| S04 | Reviewer menu hides New Request / Audit / Access Check |  |  |  |  |
-| S05 | No Edit buttons anywhere |  |  |  |  |
-| S06 | Coordinator can't see Audit Report |  |  |  |  |
-| S07 | Admin sees all + Excel export works |  |  |  |  |
-| S08 | User with no PRL group sees nothing |  |  |  |  |
+| ID | Title | Status | Date | Notes / request # | Evidence |
+|---|---|---|---|---|---|
+| DI-01 | Audit history matches current status | Not run |  |  |  |
 
-## Part 5: Look and feel
+## End-to-end tests
 
-| ID | Test | Result | Date | Request # / notes | Evidence |
-|---|---|:-:|---|---|---|
-| U01 | Dashboard totals match the list |  |  |  |  |
-| U02 | Progress bar matches status |  |  |  |  |
-| U03 | History sort switch works |  |  |  |  |
-| U04 | Home page right for each role |  |  |  |  |
-| U05 | Readable on a phone-sized window |  |  |  |  |
+| ID | Title | Status | Date | Notes / request # | Evidence |
+|---|---|---|---|---|---|
+| E2E-01 | Low-risk approval | Not run |  |  |  |
+| E2E-02 | High-risk approval with ethics review | Not run |  |  |  |
+| E2E-03 | High risk not recommended | Not run |  |  |  |
+| E2E-04 | Return and resubmit | Not run |  |  |  |
+| E2E-05 | Return and withdraw | Not run |  |  |  |
+| E2E-06 | Cancel new request | Not run |  |  |  |
+| E2E-07 | Form validation | Not run |  |  |  |
+| E2E-08 | Review form validation | Not run |  |  |  |
+| E2E-09 | Task routed to selected reviewer | Not run |  |  |  |
+| E2E-10 | Request numbering | Not run |  |  |  |
 
-## Bug log
+## Security tests
 
-| Bug # | Found in test | What went wrong | Fix | Re-tested? |
-|---|---|---|---|:-:|
-| B01 |  |  |  |  |
-| B02 |  |  |  |  |
-| B03 |  |  |  |  |
+| ID | Title | Status | Date | Notes / request # | Evidence |
+|---|---|---|---|---|---|
+| SEC-01 | Researcher isolation (other researcher) | Not run |  |  |  |
+| SEC-02 | Researcher isolation (reverse) | Not run |  |  |  |
+| SEC-03 | Reviewer sees assigned requests only | Not run |  |  |  |
+| SEC-04 | Reviewer navigation | Not run |  |  |  |
+| SEC-05 | No direct-edit actions | Not run |  |  |  |
+| SEC-06 | Audit report restricted | Not run |  |  |  |
+| SEC-07 | Administrator audit access and export | Not run |  |  |  |
+| SEC-08 | No role, no access | Not run |  |  |  |
+
+## User interface tests
+
+| ID | Title | Status | Date | Notes / request # | Evidence |
+|---|---|---|---|---|---|
+| UI-01 | Dashboard accuracy | Not run |  |  |  |
+| UI-02 | Progress indicator | Not run |  |  |  |
+| UI-03 | History ordering | Not run |  |  |  |
+| UI-04 | Work queue by role | Not run |  |  |  |
+| UI-05 | Narrow viewport | Not run |  |  |  |
+
+## Defect log
+
+| Defect | Test case | Description | Root cause | Fix | Re-test |
+|---|---|---|---|---|---|
+| — | — | No defects recorded | | | |

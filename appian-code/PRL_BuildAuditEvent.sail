@@ -1,7 +1,7 @@
 /* =====================================================================
    PRL_BuildAuditEvent  (Expression Rule)
-   Builds one "sticker" for the sticker chart (Audit Event record).
-   Status names are saved as TEXT on purpose: a snapshot that never changes.
+   Builds one Audit Event record for the request history.
+   Status names are stored as text by design: a point-in-time snapshot.
    Rule inputs:  request (Record Type: PRL Study Request),
                  oldStatusId (Number (Integer)), stage (Text),
                  decision (Text), actor (User)

@@ -1,5 +1,5 @@
 /* =====================================================================
-   PRL_GetCurrentUserRoles  (Expression Rule)  - "which keys do I have?"
+   PRL_GetCurrentUserRoles  (Expression Rule)  - current user's PRL roles
    No rule inputs. Returns true/false for each PRL role of the person
    looking at the screen. Use it to show/hide buttons and pages.
    Example:  rule!PRL_GetCurrentUserRoles().isAdmin

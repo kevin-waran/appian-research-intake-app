@@ -1,6 +1,6 @@
 /* =====================================================================
    PRL_BuildReviewDecision  (Expression Rule)
-   Builds one "grown-up's note" (Review Decision record) ready to save.
+   Builds one Review Decision record, ready to save.
    Rule inputs:  request (Record Type: PRL Study Request), stage (Text),
                  decision (Text), comments (Text), actor (User)
    ===================================================================== */

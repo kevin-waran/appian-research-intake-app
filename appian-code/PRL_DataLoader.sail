@@ -4,7 +4,7 @@
    All people and studies here are made up.
    ===================================================================== */
 a!localVariables(
-  /* Who plays each role. Everyone is YOU for now.
+  /* Users assigned to each role in the sample data. Defaults to the current user.
      After you create test users, you can swap in e.g. touser("ria.researcher"). */
   local!who: a!map(
     researcher: loggedInUser(),

@@ -1,13 +1,13 @@
 /* =====================================================================
    PRL_StudyRequestForm  (Interface)
-   The "permission slip": where a researcher asks to run a study.
+   Intake form used to submit (and resubmit) a study request.
 
    Rule inputs (create these first, in the Rule Inputs panel):
      record   Type: Record Type -> PRL Study Request
      cancel   Type: Boolean
 
    Fields that are NOT on this form (status, request number, submittedBy,
-   submittedOn, assigned reviewer) are filled in by the process in Step 4.
+   submittedOn, assigned reviewer) are set by the approval workflow (docs/03-approval-workflow.md).
    ===================================================================== */
 a!localVariables(
   local!confirmed: false,
@@ -274,7 +274,7 @@ a!localVariables(
       },
       secondaryButtons: {
         a!buttonWidget(
-          /* New request: "Cancel".  Returned request being fixed (Step 4): "Withdraw request" */
+          /* New request: "Cancel".  Returned request in the resubmission task: "Withdraw request" */
           label: if(a!isNullOrEmpty(ri!record[recordType!PRL Study Request.fields.id]), "Cancel", "Withdraw request"),
           style: "LINK",
           value: true,

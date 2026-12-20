@@ -1,5 +1,5 @@
 /* =====================================================================
-   PRL_StudyRequestHistory  (Interface)  - the "sticker chart"
+   PRL_StudyRequestHistory  (Interface)  - audit history timeline
    A timeline of EVERYTHING that happened to one request:
    who did it, when, and how the status changed.
    Rule input:  record  (Record Type -> PRL Study Request)

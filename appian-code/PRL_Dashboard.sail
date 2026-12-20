@@ -1,7 +1,7 @@
 /* =====================================================================
    PRL_Dashboard  (Interface)  - the numbers and charts page
    No rule inputs.
-   Every query and chart respects record-level security (Step 6):
+   Every query and chart respects record-level security (docs/05-security.md):
    a researcher sees stats for THEIR requests; admins see everything.
    Charts: one colour, ranked bars with value labels, no pies.
    ===================================================================== */

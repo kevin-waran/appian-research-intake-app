@@ -2,7 +2,7 @@
    PRL_GetApprovalRoute  (Expression Rule)
    Returns the review stages a study request will go through.
    Rule input:  riskLevel  (Text)
-   Used by the form now ("What happens next") and by the process in Step 4.
+   Used by the request form (route preview) and the request summary (progress indicator).
    Test: riskLevel = "High"  ->  4 stages, including "Ethics Review"
          riskLevel = "Low"   ->  3 stages
    ===================================================================== */

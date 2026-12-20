@@ -60,7 +60,7 @@ a!localVariables(
     a!richTextDisplayField(
       labelPosition: "COLLAPSED",
       value: {
-        a!richTextItem(text: "Hi " & user(local!me, "firstName") & "! ", size: "MEDIUM_PLUS", style: "STRONG"),
+        a!richTextItem(text: "Welcome, " & user(local!me, "firstName"), size: "MEDIUM_PLUS", style: "STRONG"),
         char(10),
         a!richTextItem(
           text: "Here's what's waiting for you or your team. Open the task itself from your Tasks inbox.",
@@ -78,7 +78,7 @@ a!localVariables(
     a!gridField(
       label: "Waiting for you",
       showWhen: length(local!conditions) > 0,
-      emptyGridMessage: "🎉 Nothing waiting. All caught up!",
+      emptyGridMessage: "No items awaiting action.",
       data: a!recordData(
         recordType: recordType!PRL Study Request,
         filters: a!queryLogicalExpression(

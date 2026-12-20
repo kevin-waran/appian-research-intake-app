@@ -1,5 +1,5 @@
 /* =====================================================================
-   PRL_ApplyDecision  (Expression Rule)  <-- THE ROUTING BRAIN
+   PRL_ApplyDecision  (Expression Rule)  - status transition logic
    Given a request + who decided what at which stage, returns the request
    with its NEW status (and reviewer / final-decision date when relevant).
    All routing rules live here, in one place you can test.

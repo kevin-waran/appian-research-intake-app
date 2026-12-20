@@ -1,138 +1,128 @@
-# Research Study Intake & Approval App (Appian Community Edition)
+# Research Study Intake & Approval App (Appian)
 
-A low-code workflow app for a **fictional** research organization, *Pinecone Research Lab*. Researchers submit study requests. Each request is screened, routed to a chosen scientific reviewer, sent for an extra ethics review when it's high risk, and approved or rejected. Every step is locked down by role and recorded in an audit history.
+A low-code workflow application for a **fictional** research organization, *Pinecone Research Lab*. Researchers submit study requests. Each request is screened, routed to a selected scientific reviewer, sent for an additional ethics review when it's high risk, and approved or rejected by an Ethics Chair. Access is role-based, and every status change is recorded in an append-only audit history.
 
-> All organizations, people, studies and data in this project are made up for portfolio purposes.
-> Built entirely on free tools: Appian Community Edition and GitHub.
+> All organizations, people, studies and data in this project are fictional.
+> Built with free tools only: Appian Community Edition and GitHub.
 
-▶️ **Demo video:** *(coming soon)*
-📦 **App package:** [`appian-package/`](appian-package/) *(see "Run it yourself")*
+## Background
+Many organizations migrated InfoPath forms to Power Apps using a common pattern: **form → stored records → routed approvals → audit trail**. This project implements that pattern on **Appian**, in a research-intake setting, to show the approach carries over between low-code platforms.
 
-<!-- SCREENSHOTS: remove this comment line and the closing one below once the files exist in screenshots/
-| Dashboard | Request summary |
+## Features
+| Capability | Implementation |
 |---|---|
-| ![Dashboard](screenshots/dashboard.png) | ![Request summary](screenshots/request-summary.png) |
-| **Audit history timeline** | **Approval process model** |
-| ![History](screenshots/request-history.png) | ![Process model](screenshots/process-model.png) |
-| **Request form with validation** | **Menu: researcher vs. admin** |
-| ![Form](screenshots/request-form.png) | ![Menus](screenshots/menu-by-role.png) |
-SCREENSHOTS -->
-
-## Why this project
-Many organizations moved old InfoPath forms to Power Apps using the same pattern: **form → saved list → routed approvals → audit trail**. This project rebuilds that pattern on a different platform, **Appian**, in a research-intake setting. The goal was to show that the pattern carries over between low-code platforms, not just the skills for one tool.
-
-## What it does
-| Feature | How it's built in Appian |
-|---|---|
-| Request form | Interface (SAIL) with field and cross-field validation, constant-driven choice lists, and a live "what happens next" preview |
-| Saved requests | Record types with Appian-managed data; a filterable, searchable record list; summary and history record views |
-| Routing to reviewers | Process model with group-assigned tasks, plus a scientific reviewer chosen by the coordinator |
-| Approval stages | Screening → Scientific Review → (High risk: Ethics Review) → Final Approval, with a return-and-resubmit loop |
-| Role-based access | 5 groups, record-level security on every record type (including rules through relationships), and no direct-edit actions |
-| Audit history | An audit event written at every step by a reusable synchronous subprocess; a timeline view and an Excel-exportable audit report |
-| Site & dashboard | Role-aware navigation, a personalized work queue, and a KPI dashboard that respects record-level security |
+| Request intake | SAIL interface with field- and cross-field validation, constant-driven choice lists and a risk-based route preview |
+| Record management | Four record types with Appian-managed data, relationships, a filterable/searchable record list and summary/history views |
+| Reviewer routing | Group-assigned tasks plus a scientific reviewer chosen by the intake coordinator |
+| Approval stages | Screening → Scientific Review → Ethics Review (High risk) → Final Approval, with return-and-resubmit and withdrawal paths |
+| Role-based access | Five role groups, record-level security on all record types, no direct-edit actions |
+| Audit history | Append-only audit events written by a reusable synchronous subprocess; timeline view and Excel-exportable audit report |
+| Reporting | Role-aware site, personal work queue, KPI dashboard (including average business days to decision) |
 
 ## Process
 ```mermaid
 flowchart LR
     A[Researcher submits] --> B{Intake screening}
-    B -- Missing info --> R[Returned for Changes]
-    R -- Fix & resubmit --> B
+    B -- Missing information --> R[Returned for Changes]
+    R -- Resubmit --> B
     R -- Withdraw --> W[Withdrawn]
-    B -- Complete + reviewer chosen --> C[Scientific Review]
-    C --> D{High risk AND recommended?}
+    B -- Complete, reviewer assigned --> C[Scientific Review]
+    C --> D{High risk and recommended?}
     D -- Yes --> E[Ethics Review] --> F[Final Approval]
     D -- No --> F
     F --> G[Approved]
     F --> H[Rejected]
 ```
 
-## Roles & access
-| Can they… | Researcher | Sci. Reviewer | Intake Coord. | Ethics Chair | Admin |
+## Access model
+| Capability | Researcher | Scientific Reviewer | Intake Coordinator | Ethics Chair | Administrator |
 |---|:-:|:-:|:-:|:-:|:-:|
-| Submit a request | ✅ | — | — | — | ✅ |
-| See requests | Own | Assigned | All | All | All |
-| Do review tasks | — | When chosen | Screening | Ethics + Final | — |
-| Edit a request or history directly | ❌ | ❌ | ❌ | ❌ | ❌ |
-| See the audit report | — | — | — | — | ✅ |
+| Submit a request | ✔ | — | — | — | ✔ |
+| View requests | Own | Assigned | All | All | All |
+| Review tasks | — | When assigned | Screening | Ethics, Final | — |
+| Edit requests or history directly | ✘ | ✘ | ✘ | ✘ | ✘ |
+| Audit report and export | — | — | — | — | ✔ |
 
-Every status change goes through the audited workflow. There is no "edit" back door.
+All status changes go through the audited workflow. Full details: [docs/05-security.md](docs/05-security.md).
 
 ## Data model
 | Record type | Purpose |
 |---|---|
-| PRL Request Status | Lookup list of statuses (Submitted … Approved / Rejected / Withdrawn) |
-| PRL Study Request | The request itself |
-| PRL Review Decision | Each reviewer's decision and comments |
-| PRL Audit Event | Append-only history: who changed what, from which status to which, and when |
+| PRL Request Status | Status reference data |
+| PRL Study Request | The study request |
+| PRL Review Decision | Reviewer decisions and comments |
+| PRL Audit Event | Append-only history of status changes: who, when, from and to |
 
 ```mermaid
 erDiagram
-    REQUEST_STATUS ||--o{ STUDY_REQUEST : "status"
-    STUDY_REQUEST ||--o{ REVIEW_DECISION : "reviewDecisions"
-    STUDY_REQUEST ||--o{ AUDIT_EVENT : "auditEvents"
+    REQUEST_STATUS ||--o{ STUDY_REQUEST : status
+    STUDY_REQUEST ||--o{ REVIEW_DECISION : reviewDecisions
+    STUDY_REQUEST ||--o{ AUDIT_EVENT : auditEvents
 ```
 
-## What's inside (Appian objects)
+## Application objects
 | Type | Count | Examples |
 |---|:-:|---|
 | Record types | 4 | Study Request, Review Decision, Audit Event, Request Status |
 | Groups | 6 | Researchers, Intake Coordinators, Scientific Reviewers, Ethics Chairs, Administrators, All Users |
-| Process models | 2 | Study Request Approval (main) · Save Step (reusable subprocess) |
-| Interfaces | 10 | Request form, reviewer task form, summary, history, dashboard, work queue, status badge… |
-| Expression rules | 11 | `PRL_ApplyDecision` (routing logic), audit/note builders, audit-integrity check… |
+| Process models | 2 | Study Request Approval; Save Step (reusable subprocess) |
+| Interfaces | 10 | Request form, review task form, summary and history views, dashboard, work queue, status badge |
+| Expression rules | 11 | `PRL_ApplyDecision` (routing), audit/decision builders, audit-integrity check |
 | Constants | 19 | Choice lists, status IDs, group references |
-| Site | 1 | Pinecone Research Lab (6 role-aware pages) |
+| Site | 1 | Pinecone Research Lab, six role-aware pages |
 
 ## Design decisions
-- **All routing logic in one rule.** `PRL_ApplyDecision` maps *stage + decision + risk* to the next status. The process model only moves the baton, so the rules are testable without running the process.
-- **One reusable "save step" subprocess.** It saves the request, the reviewer's note and the audit event the same way after every task, so no step can forget to log.
-- **Audit events store status *names* as text.** History is a snapshot; renaming a status later doesn't rewrite the past.
-- **Security on the data, not the screens.** Record-level security filters every list, page, chart and export automatically.
-- **One reviewer form for four stages.** The choices change by stage. Comments are required for negative decisions.
-- **Dashboard charts:** ranked bars in one colour with value labels, and no pie charts. Each chart shows one measure, so extra colours would only add noise.
+- **Centralized routing logic.** `PRL_ApplyDecision` maps stage, decision and risk level to the next status, so routing is unit-testable independently of the process model.
+- **Single persistence path.** A synchronous subprocess saves the request, the reviewer's decision and the audit event after every task, so no stage can skip audit logging.
+- **Snapshot audit records.** Audit events store status names as text, so history is unaffected by later reference-data changes.
+- **Data-layer security.** Record-level security filters every list, view, chart and export automatically.
+- **One review form for four stages.** The decision options change by stage, and comments are mandatory for negative decisions.
+- **Dashboard design.** Ranked single-colour bar charts with value labels; no pie charts.
+
+## Documentation
+| # | Guide |
+|---|---|
+| 1 | [Environment setup and data model](docs/01-setup-and-data-model.md) |
+| 2 | [Study request form](docs/02-request-form.md) |
+| 3 | [Approval workflow](docs/03-approval-workflow.md) |
+| 4 | [Record views, record list and audit reporting](docs/04-record-views-and-audit.md) |
+| 5 | [Security and role-based access](docs/05-security.md) |
+| 6 | [Site, work queue and dashboard](docs/06-site-and-dashboard.md) |
+| 7 | [Test plan (45 test cases)](docs/07-test-plan.md) |
+| 8 | [Packaging and release](docs/08-packaging-and-release.md) |
+
+Source code (SAIL expressions): [`appian-code/`](appian-code/) · Sample data: [`sample-data/`](sample-data/)
 
 ## Testing
-45 test cases: 21 automated expression-rule tests for the routing logic, an audit-integrity check, 10 end-to-end role-based scenarios, 8 security tests and 5 UI checks.
-Plan: [`STEP-8-GUIDE.md`](STEP-8-GUIDE.md) · Results and bug log: [`testing/TEST-RESULTS.md`](testing/TEST-RESULTS.md)
+The [test plan](docs/07-test-plan.md) defines 45 test cases traced to 10 requirements:
+- 21 unit tests on the routing and audit rules
+- 1 data-integrity check
+- 10 end-to-end scenarios
+- 8 security tests
+- 5 UI tests
 
-## Run it yourself
-1. Get a free Appian Community Edition environment at community.appian.com.
-2. Import the package from [`appian-package/`](appian-package/) (in Appian Designer: **Import**). If a database script is included, run it first, or let Appian create the tables.
-3. Add yourself to the PRL groups. Then use the `PRL_DataLoader` interface ([`appian-code/PRL_DataLoader.sail`](appian-code/PRL_DataLoader.sail)) to load the fictional sample data.
-4. Or build it from scratch with the step-by-step guides below.
+Execution results and the defect log are recorded in [`testing/TEST-RESULTS.md`](testing/TEST-RESULTS.md).
+
+## Project status
+| Area | Status |
+|---|---|
+| Requirements, design and documentation | Complete |
+| SAIL code and sample data | Complete |
+| Build in Appian Community Edition | In progress |
+| Test execution | Pending |
+| Application package, screenshots and demo | Pending |
+
+## Running the project
+1. Create a free Appian Community Edition environment at community.appian.com.
+2. Follow the guides in [`docs/`](docs/) in order, or import the application package from [`appian-package/`](appian-package/) once it's published.
+3. Load the fictional sample data with `PRL_DataLoader` ([guide 1.6](docs/01-setup-and-data-model.md#16-sample-data)).
 
 ## Known limitations
-- Built on Community Edition, which is meant for learning: not for real research data, and the environment can be switched off after inactivity.
-- Notifications (email reminders, overdue alerts) are not included.
-- Role tests depend on being able to create test users in Community Edition. See the test results for what was run.
+- Community Edition is intended for learning and is not suitable for real research data. Environments may be deactivated after inactivity.
+- Notifications and escalations are out of scope.
+- Security tests require additional test users, which Community Edition may restrict.
 
-## Ideas for next steps
-- Email notifications and an escalation when a task waits more than 5 business days
-- Document upload (consent forms, protocols) on the request
-- Annual check-in process for approved studies
-- An AI skill to summarize long study summaries for reviewers
-
-## Build guides
-| Step | Guide |
-|---|---|
-| 1–2 | [Application, groups, record types, sample data](STEP-1-2-GUIDE.md) |
-| 3 | [Validated request form](STEP-3-GUIDE.md) |
-| 4 | [Approval process and routing](STEP-4-GUIDE.md) |
-| 5 | [Record views, history timeline, audit report](STEP-5-GUIDE.md) |
-| 6 | [Role-based access and record-level security](STEP-6-GUIDE.md) |
-| 7 | [Site, work queue, dashboard](STEP-7-GUIDE.md) |
-| 8 | [Test plan](STEP-8-GUIDE.md) |
-| 9 | [Package, README, demo video](STEP-9-GUIDE.md) |
-
-All SAIL code is in [`appian-code/`](appian-code/). The sample data is in [`sample-data/`](sample-data/).
-
-## Build progress
-- [ ] Step 1–2 – Application, groups, record types, sample data
-- [ ] Step 3 – Request form
-- [ ] Step 4 – Approval process
-- [ ] Step 5 – Record views & audit history
-- [ ] Step 6 – Role-based access
-- [ ] Step 7 – Site & dashboard
-- [ ] Step 8 – Testing
-- [ ] Step 9 – Package, screenshots, demo video
+## Future enhancements
+- Email notifications and escalation of tasks pending more than five business days
+- Document upload (protocols, consent forms)
+- Annual review process for approved studies

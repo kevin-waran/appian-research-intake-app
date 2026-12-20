@@ -2,7 +2,7 @@
    PRL_AccessCheck  (Interface)  - "What can I see?" test page
    Shows who you are, which PRL roles you have, and how many records
    the security rules let you see. Log in as different test users and
-   compare with the table in STEP-6-GUIDE.md.
+   compare with the expected counts in docs/05-security.md (section 5.7).
    No rule inputs.
    ===================================================================== */
 a!localVariables(
